@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Ekstrakurikuler - SMP BKKK Tangerang</title>
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;400;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+	<style>
+		:root{--primary:#6fbdf7;--accent:#ff6b81;--dark:#102a43}
+		body{margin:0;font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;color:var(--dark);background:#f3fbff}
+
+		.navbar{background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px 20px;box-shadow:0 4px 12px rgba(16,42,67,0.08);position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,0.2)}
+		.navbar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+		.navbar-logo{font-weight:700;font-size:1.3rem;color:var(--primary);text-decoration:none}
+		.navbar-menu{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+		.navbar-menu a{color:var(--dark);text-decoration:none;font-weight:600;font-size:0.95rem;transition:color 0.3s ease}
+		.navbar-menu a:hover{color:var(--primary)}
+
+		@keyframes popUp {0%{opacity:0;transform:scale(.3)}50%{transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
+		@keyframes fadeInImage {0%{opacity:0}100%{opacity:1}}
+
+		.hero {
+			background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.15) 60%, rgba(243,251,255,0.95) 100%), url('6056a39524dc055896b63eedaafe087f.jpg') center/cover no-repeat;
+			padding: 60px 20px;
+			display:flex;
+			align-items:center;
+			justify-content:center;
+			min-height:650px;
+			overflow:hidden;
+			position: relative;
+		}
+
+		/* card (meniru sejarah.html) */
+		.card-box {
+			max-width:1400px;
+			width:96%;
+			background: linear-gradient(135deg, rgba(111,189,247,0.05), rgba(255,107,129,0.03));
+			border:1px solid rgba(255,255,255,0.08);
+			height:auto;
+			min-height: auto;
+			border-radius:20px;
+			backdrop-filter:blur(10px);
+			-webkit-backdrop-filter:blur(10px);
+			box-shadow:0 18px 48px rgba(0,0,0,0.10);
+			display:flex;
+			overflow:hidden;
+			position: relative;
+			z-index: 1;
+		}
+		.card-box.single .card-content {
+			flex: 1 0 100%;
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			text-align: left;
+			padding: 60px;
+			gap: 18px;
+		}
+		.card-content{
+			flex:0 0 100%;
+			padding:0;
+			display:flex;
+			flex-direction:column;
+			justify-content:flex-start;
+			gap:18px;
+			align-items:flex-start;
+			text-align:left;
+			width:100%;
+			box-sizing:border-box;
+		}
+		.card-content h2{margin:0;font-size:2.2rem;color:#1a3a52;font-weight:700}
+		.card-content h3{margin:8px 0;font-size:1.05rem;color:#1a3a52;font-weight:600}
+		.card-content p{margin:6px 0;color:var(--dark);font-size:1rem;line-height:1.7}
+		.card-content ul{margin:6px 0 12px 20px;color:var(--dark);font-size:1rem;line-height:1.6}
+
+		.back-btn {
+			display: inline-block;
+			background: var(--primary);
+			color: #fff;
+			padding: 12px 22px;
+			border-radius: 20px;
+			text-decoration: none;
+			font-weight: 700;
+			box-shadow: 0 8px 20px rgba(111,189,247,0.12);
+			transition: transform 0.2s ease, box-shadow 0.2s ease;
+			margin: 12px 0 0;
+			z-index: 2;
+		}
+
+		/* fixed bottom-center back button */
+		.back-btn.fixed {
+			position: fixed;
+			bottom: 22px;
+			left: 50%;
+			transform: translateX(-50%);
+			z-index: 999;
+			margin: 0;
+			box-shadow: 0 10px 30px rgba(16,42,67,0.12);
+		}
+
+		@media (max-width:420px){
+			.back-btn.fixed { bottom: 14px; padding: 10px 18px; font-size: 0.95rem; }
+		}
+
+		/* sparks (identical to visi/index, increased and faster) */
+		.spark {
+			position: absolute;
+			background: radial-gradient(circle, #ffff00, #ffffff);
+			border-radius: 50%;
+			animation: sparkFloat linear infinite;
+			pointer-events: none;
+			box-shadow: 0 0 12px rgba(255, 255, 0, 0.9), 0 0 20px rgba(255, 255, 255, 0.6);
+		}
+		.spark.small { width: 4px; height: 4px; box-shadow: 0 0 8px rgba(255, 255, 0, 0.8), 0 0 12px rgba(255, 255, 255, 0.4); }
+		.spark.medium { width: 8px; height: 8px; }
+		.spark.large { width: 12px; height: 12px; box-shadow: 0 0 16px rgba(255, 255, 0, 1), 0 0 28px rgba(255, 255, 255, 0.8); }
+
+		.spark:nth-child(1)  { left: 6%;  top: 22%; animation-duration:2.10s; animation-delay: 0s; }
+		.spark:nth-child(2)  { left: 12%; top: 35%; animation-duration:2.30s; animation-delay: 0.12s; }
+		.spark:nth-child(3)  { left: 18%; top: 10%; animation-duration:2.50s; animation-delay: 0.24s; }
+		.spark:nth-child(4)  { left: 24%; top: 40%; animation-duration:2.70s; animation-delay: 0.36s; }
+		.spark:nth-child(5)  { left: 30%; top: 15%; animation-duration:2.90s; animation-delay: 0.48s; }
+		.spark:nth-child(6)  { left: 36%; top: 50%; animation-duration:2.20s; animation-delay: 0.60s; }
+		.spark:nth-child(7)  { left: 42%; top: 25%; animation-duration:2.40s; animation-delay: 0.72s; }
+		.spark:nth-child(8)  { left: 48%; top: 55%; animation-duration:2.60s; animation-delay: 0.84s; }
+		.spark:nth-child(9)  { left: 54%; top: 30%; animation-duration:2.80s; animation-delay: 0.96s; }
+		.spark:nth-child(10) { left: 60%; top: 65%; animation-duration:2.10s; animation-delay: 1.08s; }
+		.spark:nth-child(11) { left: 66%; top: 40%; animation-duration:2.30s; animation-delay: 1.20s; }
+		.spark:nth-child(12) { left: 72%; top: 70%; animation-duration:2.50s; animation-delay: 1.32s; }
+		.spark:nth-child(13) { left: 78%; top: 45%; animation-duration:2.70s; animation-delay: 1.44s; }
+		.spark:nth-child(14) { left: 84%; top: 10%; animation-duration:2.90s; animation-delay: 1.56s; }
+		.spark:nth-child(15) { left: 90%; top: 50%; animation-duration:2.20s; animation-delay: 1.68s; }
+		.spark:nth-child(16) { left: 6%;  top: 75%; animation-duration:2.40s; animation-delay: 1.80s; }
+		.spark:nth-child(17) { left: 12%; top: 20%; animation-duration:2.60s; animation-delay: 1.92s; }
+		.spark:nth-child(18) { left: 18%; top: 60%; animation-duration:2.80s; animation-delay: 2.04s; }
+		.spark:nth-child(19) { left: 24%; top: 35%; animation-duration:2.10s; animation-delay: 2.16s; }
+		.spark:nth-child(20) { left: 90%; top: 70%; animation-duration:2.80s; animation-delay: 0.72s; }
+
+		@keyframes sparkFloat {
+			0% { transform: translateY(0) translateX(0); opacity: 0; }
+			10% { opacity: 1; }
+			90% { opacity: 1; }
+			100% { transform: translateY(-80px) translateX(20px); opacity: 0; }
+		}
+
+		/* remove old .card-box.single rules and adjust for 3-card grid */
+		.card-box {
+			/* ...existing properties... */
+			min-height: auto;
+		}
+
+		.card-box.single .card-content {
+			/* remove old rule or comment it out */
+			display: none;
+		}
+
+		/* add grid container for 3 cards */
+		.eskul-container {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 22px;
+			max-width: 1400px;
+			margin: 0 auto;
+			padding: 0 20px;
+		}
+
+		.eskul-item {
+			display: flex;
+			flex-direction: column;
+		}
+
+		.eskul-item .card-box {
+			flex: 1;
+			min-height: 280px;
+			flex-direction: column;
+			overflow: hidden;
+		}
+
+		/* add media styling for 1:1 image */
+		.eskul-item .card-media {
+			width: 100%;
+			height: auto;
+			aspect-ratio: 1 / 1;
+			background: linear-gradient(135deg, rgba(111,189,247,0.12), rgba(255,107,129,0.08));
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			overflow: hidden;
+			flex-shrink: 0;
+		}
+
+		.eskul-item .card-media img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: center;
+			display: block;
+		}
+
+		.eskul-item .card-content {
+			padding: 28px 24px;
+			gap: 12px;
+		}
+
+		.eskul-item h2 {
+			font-size: 1.4rem;
+			margin: 0;
+		}
+
+		.eskul-item h3 {
+			display: none;
+		}
+
+		.eskul-item p {
+			font-size: 0.95rem;
+			margin: 4px 0;
+		}
+
+		.eskul-item ul {
+			margin: 8px 0 8px 20px;
+			font-size: 0.9rem;
+		}
+
+		@media (max-width:900px) {
+			.eskul-container {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</head>
+<body>
+	<nav class="navbar">
+		<div class="navbar-inner">
+			<a href="index.html" class="navbar-logo">School</a>
+			<ul class="navbar-menu">
+				<li><a href="index.html">Home</a></li>
+                <li><a href="visi.html">Visi</a></li>
+				<li><a href="misi.html">Misi</a></li>
+				<li><a href="sejarah.html">Sejarah</a></li>
+				<li><a href="eskul.html">Ekstrakurikuler</a></li>
+				<li><a href="prestasi.html">Prestasi</a></li>
+				<li><a href="guru.html">Guru</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<section class="hero">
+		<span class="spark small"></span><span class="spark medium"></span><span class="spark large"></span>
+		<span class="spark small"></span><span class="spark medium"></span><span class="spark large"></span>
+		<span class="spark small"></span><span class="spark medium"></span><span class="spark large"></span>
+		<span class="spark small"></span><span class="spark medium"></span><span class="spark large"></span>
+		<span class="spark small"></span><span class="spark medium"></span><span class="spark large"></span>
+		<span class="spark small"></span><span class="spark medium"></span><span class="spark large"></span>
+		<!-- total 20 spans -->
+		<div class="eskul-container">
+			<!-- Card 1: Basket -->
+			<div class="eskul-item">
+				<div class="card-box">
+					<div class="card-media">
+						<img src="Basketball.jpeg" alt="Ekstrakurikuler Basket">
+					</div>
+					<div class="card-content">
+						<h2>1. Ekstrakurikuler Basket</h2>
+						<p>Ekstrakurikuler Basket di SMP BKKK bertujuan mengembangkan kemampuan bermain bola basket, kekompakan, serta kedisiplinan tim. Kegiatan ini melatih:</p>
+						<ul>
+							<li>Teknik dasar: dribble, passing, shooting.</li>
+							<li>Strategi permainan dan kerja sama tim.</li>
+							<li>Kebugaran dan ketahanan fisik.</li>
+							<li>Sportivitas dalam pertandingan.</li>
+						</ul>
+						<p>Eskul ini biasanya mengikuti lomba antarsekolah dan menjadi wadah bagi siswa yang suka olahraga berkelompok.</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Card 2: Badminton -->
+			<div class="eskul-item">
+				<div class="card-box">
+					<div class="card-media">
+						<img src="Exploring the language of sport in the studio_ I….jpeg" alt="Ekstrakurikuler Badminton">
+					</div>
+					<div class="card-content">
+						<h2>2. Ekstrakurikuler Badminton</h2>
+						<p>Ekstrakurikuler Badminton fokus pada peningkatan keterampilan bermain badminton baik tunggal maupun ganda. Materi umum yang dilatih:</p>
+						<ul>
+							<li>Teknik dasar: servis, smash, drop shot, netting.</li>
+							<li>Footwork agar pergerakan lebih cepat dan efisien.</li>
+							<li>Taktik permainan, fokus, dan reaksi cepat.</li>
+							<li>Pembinaan mental bertanding.</li>
+						</ul>
+						<p>Penggemar olahraga ini biasanya banyak karena bisa dimainkan secara fleksibel dan menyenangkan.</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Card 3: Paskibra -->
+			<div class="eskul-item">
+				<div class="card-box">
+					<div class="card-media">
+						<img src="Paskibraka Nasional 2024  Asal Aceh.jpeg" alt="Ekstrakurikuler Paskibra">
+					</div>
+					<div class="card-content">
+						<h2>3. Ekstrakurikuler Paskibra</h2>
+						<p>Paskibra (Pasukan Pengibar Bendera) merupakan eskul yang membentuk karakter disiplin, kepemimpinan, dan tanggung jawab melalui kegiatan baris-berbaris serta pelatihan upacara. Kegiatan yang dilakukan:</p>
+						<ul>
+							<li>Latihan PBB (Peraturan Baris Berbaris).</li>
+							<li>Latihan formasi dan pengibaran bendera.</li>
+							<li>Pembinaan mental, fisik, dan kekompakan.</li>
+							<li>Persiapan tugas upacara rutin serta peringatan hari besar nasional.</li>
+						</ul>
+						<p>Eskul ini sangat cocok untuk siswa yang ingin melatih ketegasan, keberanian, dan rasa nasionalisme.</p>
+					</div>
+				</div>
+			</div>
+		</div> <!-- end .eskul-container -->
+	</section>
+
+	<!-- single fixed centered back button -->
+	<a href="index.html" class="back-btn fixed">← Kembali ke Beranda</a>
+</body>
+</html>

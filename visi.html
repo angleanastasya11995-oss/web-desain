@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Visi - SMP BKKK Tangerang</title>
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;400;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+	<style>
+		:root{--primary:#6fbdf7;--accent:#ff6b81;--dark:#102a43}
+		body{margin:0;font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;color:var(--dark);background:#f3fbff}
+		
+		/* Navigation Bar */
+		.navbar{background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px 20px;box-shadow:0 4px 12px rgba(16,42,67,0.08);position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,0.2)}
+		.navbar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+		.navbar-logo{font-weight:700;font-size:1.3rem;color:var(--primary);text-decoration:none}
+		.navbar-menu{display:flex;gap:28px;margin:0;padding:0;list-style:none}
+		.navbar-menu a{color:var(--dark);text-decoration:none;font-weight:600;font-size:0.95rem;transition:color 0.3s ease}
+		.navbar-menu a.nav-pop { animation: popUp 0.45s cubic-bezier(.2,.9,.2,1) both; transform-origin:center; }
+		.navbar-menu a:hover{color:var(--primary)}
+		
+		@media(max-width:900px){.navbar-menu{gap:16px;font-size:0.85rem}}
+		@media(max-width:600px){.navbar-menu{flex-direction:column;gap:10px}}
+		
+		@keyframes slideDownFade {
+			0% { opacity: 0; transform: translateY(-30px); }
+			100% { opacity: 1; transform: translateY(0); }
+		}
+
+		@keyframes popUp {
+			0% { opacity: 0; transform: scale(0.3); }
+			50% { transform: scale(1.1); }
+			100% { opacity: 1; transform: scale(1); }
+		}
+
+		@keyframes sparkFloat {
+			0% { transform: translateY(0) translateX(0); opacity: 0; }
+			10% { opacity: 1; }
+			90% { opacity: 1; }
+			100% { transform: translateY(-80px) translateX(20px); opacity: 0; }
+		}
+
+		@keyframes fadeInImage {
+			0% { opacity: 0; }
+			100% { opacity: 1; }
+		}
+
+		.visi-hero {
+			background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.15) 60%, rgba(243,251,255,0.95) 100%), url('6056a39524dc055896b63eedaafe087f.jpg') center/cover no-repeat;
+			padding: 60px 20px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			position: relative;
+			min-height: 100vh;
+			overflow: hidden;
+		}
+
+		.visi-spark {
+			position: absolute;
+			background: radial-gradient(circle, #ffff00, #ffffff);
+			border-radius: 50%;
+			animation: sparkFloat linear infinite;
+			pointer-events: none;
+			box-shadow: 0 0 12px rgba(255, 255, 0, 0.9), 0 0 20px rgba(255, 255, 255, 0.6);
+		}
+
+		.visi-spark.small { width: 4px; height: 4px; box-shadow: 0 0 8px rgba(255, 255, 0, 0.8), 0 0 12px rgba(255, 255, 255, 0.4); }
+		.visi-spark.medium { width: 8px; height: 8px; }
+		.visi-spark.large { width: 12px; height: 12px; box-shadow: 0 0 16px rgba(255, 255, 0, 1), 0 0 28px rgba(255, 255, 255, 0.8); }
+
+		.visi-spark:nth-child(1) { left: 10%; top: 25%; animation-duration: 3s; animation-delay: 0s; }
+		.visi-spark:nth-child(2) { left: 20%; top: 45%; animation-duration: 3.5s; animation-delay: 0.3s; }
+		.visi-spark:nth-child(3) { left: 30%; top: 15%; animation-duration: 4s; animation-delay: 0.8s; }
+		.visi-spark:nth-child(4) { left: 40%; top: 50%; animation-duration: 3.2s; animation-delay: 0.5s; }
+		.visi-spark:nth-child(5) { left: 50%; top: 30%; animation-duration: 3.8s; animation-delay: 1s; }
+		.visi-spark:nth-child(6) { left: 60%; top: 55%; animation-duration: 4.2s; animation-delay: 0.2s; }
+		.visi-spark:nth-child(7) { left: 15%; top: 60%; animation-duration: 3.6s; animation-delay: 0.6s; }
+		.visi-spark:nth-child(8) { left: 25%; top: 20%; animation-duration: 3.3s; animation-delay: 0.9s; }
+		.visi-spark:nth-child(9) { left: 35%; top: 65%; animation-duration: 4.1s; animation-delay: 0.4s; }
+		.visi-spark:nth-child(10) { left: 55%; top: 10%; animation-duration: 3.7s; animation-delay: 1.2s; }
+		.visi-spark:nth-child(11) { left: 70%; top: 35%; animation-duration: 3.9s; animation-delay: 0.7s; }
+		.visi-spark:nth-child(12) { left: 80%; top: 60%; animation-duration: 4.3s; animation-delay: 1.1s; }
+
+		.visi-inner {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			width: 100%;
+			padding: 0 20px;
+		}
+
+		.visi-card-box {
+			max-width: 1200px;
+			width: 92%;
+			background: linear-gradient(135deg, rgba(111,189,247,0.05) 0%, rgba(255,107,129,0.03) 100%);
+			border: 1px solid rgba(255,255,255,0.08);
+			border-radius: 20px;
+			backdrop-filter: blur(10px);
+			-webkit-backdrop-filter: blur(10px);
+			box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+			display: flex;
+			flex-direction: column;
+			overflow: hidden;
+		}
+
+		.visi-card-media {
+			width: 100%;
+			height: 360px;
+			background: linear-gradient(135deg, rgba(111,189,247,0.12), rgba(255,107,129,0.08));
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			overflow: hidden;
+		}
+
+		.visi-card-media img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: center;
+			display: block;
+			opacity: 1;
+		}
+
+		.visi-card-media img.fade-in {
+			animation: fadeInImage 1.2s ease-in-out forwards;
+		}
+
+		.visi-card-content {
+			padding: 40px 36px;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			gap: 18px;
+			box-sizing: border-box;
+		}
+
+		.visi-card-content h2 {
+			font-size: 2rem;
+			margin: 0;
+			color: #1a3a52;
+			font-weight: 700;
+		}
+
+		.visi-card-content p {
+			color: var(--dark);
+			margin: 0;
+			font-size: 0.98rem;
+			line-height: 1.6;
+		}
+
+		.back-btn {
+			align-self: center;
+			background: var(--primary);
+			color: #fff;
+			padding: 12px 22px;
+			border-radius: 20px;
+			text-decoration: none;
+			font-weight: 700;
+			box-shadow: 0 8px 20px rgba(111,189,247,0.12);
+			transition: transform 0.2s ease, box-shadow 0.2s ease;
+			margin-top: 18px;
+		}
+
+		.back-btn:hover {
+			transform: scale(1.05);
+			box-shadow: 0 10px 28px rgba(111,189,247,0.26);
+		}
+
+		@media (max-width:900px) {
+			.visi-hero { min-height: auto; padding: 40px 20px; }
+			.visi-inner { padding: 0 16px; }
+			.visi-card-box { width: 100%; }
+			.visi-card-media { height: 260px; }
+			.visi-card-content { padding: 24px 20px; }
+		}
+	</style>
+</head>
+<body>
+	<!-- Navigation Bar -->
+	<nav class="navbar">
+		<div class="navbar-inner">
+			<a href="index.html" class="navbar-logo">School</a>
+			<ul class="navbar-menu">
+			<li><a href="index.html">Home</a></li>
+                <li><a href="visi.html">Visi</a></li>
+				<li><a href="misi.html">Misi</a></li>
+				<li><a href="sejarah.html">Sejarah</a></li>
+				<li><a href="eskul.html">Ekstrakurikuler</a></li>
+				<li><a href="prestasi.html">Prestasi</a></li>
+				<li><a href="guru.html">Guru</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<!-- Visi Section -->
+	<section class="visi-hero" id="visi">
+		<span class="visi-spark small"></span>
+		<span class="visi-spark medium"></span>
+		<span class="visi-spark large"></span>
+		<span class="visi-spark small"></span>
+		<span class="visi-spark medium"></span>
+		<span class="visi-spark large"></span>
+		<span class="visi-spark small"></span>
+		<span class="visi-spark medium"></span>
+		<span class="visi-spark large"></span>
+		<span class="visi-spark small"></span>
+		<span class="visi-spark medium"></span>
+		<span class="visi-spark large"></span>
+
+		<div class="visi-inner">
+			<div class="visi-card-box">
+				<div class="visi-card-media">
+					<img src="unnamed.webp" alt="visi">
+				</div>
+				<div class="visi-card-content">
+					<h2>Visi</h2>
+					<p>"Mewujudkan peserta didik yang cerdas, berakhlak mulia, berwawasan global, serta berlandaskan iman dan takwa."</p>
+					<p>Visi ini menjadi arah utama sekolah dalam membentuk generasi muda yang tidak hanya unggul secara akademik, tetapi juga memiliki moralitas tinggi dan kesiapan menghadapi tantangan zaman.</p>
+					<a href="index.html" class="back-btn">← Kembali ke Beranda</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<script>
+		function setupFadeInObserver() {
+			const visiImages = document.querySelectorAll('.visi-card-media img');
+			
+			if (visiImages.length > 0) {
+				const fadeObserver = new IntersectionObserver((entries) => {
+					entries.forEach(entry => {
+						if (entry.isIntersecting) {
+							entry.target.classList.add('fade-in');
+							fadeObserver.unobserve(entry.target);
+						}
+					});
+				}, { threshold: 0.2 });
+
+				visiImages.forEach(img => {
+					fadeObserver.observe(img);
+				});
+			}
+		}
+
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', setupFadeInObserver);
+		} else {
+			setupFadeInObserver();
+		}
+	</script>
+
+</body></html>
